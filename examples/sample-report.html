@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeGraph Analysis Report</title>
+<style>
+:root { color-scheme: light dark; --bg:#0f172a; --panel:#1e293b; --text:#e2e8f0;
+  --muted:#94a3b8; --accent:#38bdf8; --warn:#f87171; --good:#4ade80; --border:#334155; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.5; }
+main { max-width:1100px; margin:0 auto; padding:2rem 1.25rem 3rem; }
+h1 { margin:0 0 .25rem; font-size:1.9rem; }
+h2 { margin:2.2rem 0 .8rem; font-size:1.25rem; }
+.subtitle { color:var(--muted); margin:0 0 1.5rem; word-break:break-all; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1rem; }
+.card .value { font-size:1.8rem; font-weight:700; }
+.card .label { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; }
+.score-good { color:var(--good); } .score-mid { color:#facc15; } .score-bad { color:var(--warn); }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1rem; overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; }
+th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--border); }
+th { color:var(--muted); font-weight:600; }
+code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88em; }
+.badge { display:inline-block; padding:.1rem .55rem; border-radius:999px; font-size:.8rem; }
+.badge-warn { background:rgba(248,113,113,.15); color:var(--warn); border:1px solid var(--warn); }
+.badge-good { background:rgba(74,222,128,.12); color:var(--good); border:1px solid var(--good); }
+.bar { height:.55rem; background:var(--border); border-radius:999px; overflow:hidden; min-width:90px; }
+.bar > span { display:block; height:100%; background:var(--accent); }
+footer { color:var(--muted); margin-top:2.5rem; font-size:.85rem; }
+svg text { fill:var(--text); font-size:12px; font-family:ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+<h1>CodeGraph Analysis Report</h1>
+<p class="subtitle">Root: <code>examples/sample_project</code></p>
+
+<section class="cards">
+<div class="card"><div class="value"><span class="score-good">90/100</span></div><div class="label">Health score</div></div>
+<div class="card"><div class="value">4</div><div class="label">Modules</div></div>
+<div class="card"><div class="value">74</div><div class="label">Lines of code</div></div>
+<div class="card"><div class="value">9</div><div class="label">Functions</div></div>
+<div class="card"><div class="value">1</div><div class="label">Classes</div></div>
+<div class="card"><div class="value">5</div><div class="label">Dependency edges</div></div>
+<div class="card"><div class="value">1</div><div class="label">Cycles</div></div>
+</section>
+
+<h2>Dependency graph</h2>
+<div class="panel">
+<svg viewBox="0 0 720 720" width="100%" role="img" aria-label="Module dependency graph">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker><marker id="arrow-cycle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171"/></marker></defs>
+<line x1="360.0" y1="110.0" x2="360.0" y2="576.0" stroke="#f87171" stroke-width="1.6" marker-end="url(#arrow-cycle)"/>
+<line x1="610.0" y1="360.0" x2="384.0" y2="586.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="610.0" y1="360.0" x2="141.6" y2="360.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="360.0" y1="610.0" x2="360.0" y2="139.9" stroke="#f87171" stroke-width="1.6" marker-end="url(#arrow-cycle)"/>
+<line x1="360.0" y1="610.0" x2="132.3" y2="382.3" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="360.0" cy="110.0" r="25.9" fill="#7f1d1d" stroke="#f87171" stroke-width="2"><title>inventory</title></circle>
+<text x="360.0" y="151.9" text-anchor="middle">inventory</text>
+<circle cx="610.0" cy="360.0" r="19.9" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"><title>main</title></circle>
+<text x="610.0" y="395.9" text-anchor="middle">main</text>
+<circle cx="360.0" cy="610.0" r="30.0" fill="#7f1d1d" stroke="#f87171" stroke-width="2"><title>orders</title></circle>
+<text x="360.0" y="656.0" text-anchor="middle">orders</text>
+<circle cx="110.0" cy="360.0" r="27.6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"><title>pricing</title></circle>
+<text x="110.0" y="403.6" text-anchor="middle">pricing</text>
+</svg>
+<p class="subtitle">Arrows point from a module to a module it imports.
+Red nodes participate in a circular dependency. Node size reflects PageRank centrality.</p>
+</div>
+
+<h2>Dependency cycles</h2>
+<div class="panel"><p><span class="badge badge-warn">cycle</span> <code>inventory</code> → <code>orders</code> → <code>inventory</code></p></div>
+
+<h2>Most central modules (PageRank)</h2>
+<div class="panel"><table>
+<thead><tr><th>Module</th><th>Centrality</th><th>Score</th></tr></thead>
+<tbody><tr><td><code>orders</code></td><td><div class="bar"><span style="width:100.0%"></span></div></td><td>1.0000</td></tr>
+<tr><td><code>pricing</code></td><td><div class="bar"><span style="width:82.5%"></span></div></td><td>0.8251</td></tr>
+<tr><td><code>inventory</code></td><td><div class="bar"><span style="width:70.6%"></span></div></td><td>0.7058</td></tr>
+<tr><td><code>main</code></td><td><div class="bar"><span style="width:28.1%"></span></div></td><td>0.2808</td></tr></tbody>
+</table></div>
+
+<h2>Complexity hotspots</h2>
+<div class="panel"><table>
+<thead><tr><th>Function</th><th>Module</th><th>Line</th><th>Complexity</th><th>Length</th></tr></thead>
+<tbody><tr><td><code>apply_discount</code></td><td><code>pricing</code></td><td>4</td><td>9</td><td>21</td></tr>
+<tr><td><code>Inventory.reserve</code></td><td><code>inventory</code></td><td>21</td><td>2</td><td>6</td></tr>
+<tr><td><code>create_order</code></td><td><code>orders</code></td><td>14</td><td>2</td><td>10</td></tr>
+<tr><td><code>pending_orders</code></td><td><code>orders</code></td><td>26</td><td>2</td><td>3</td></tr>
+<tr><td><code>Inventory.__init__</code></td><td><code>inventory</code></td><td>14</td><td>1</td><td>2</td></tr>
+<tr><td><code>Inventory.add_stock</code></td><td><code>inventory</code></td><td>17</td><td>1</td><td>3</td></tr>
+<tr><td><code>Inventory.pending_order_count</code></td><td><code>inventory</code></td><td>28</td><td>1</td><td>3</td></tr>
+<tr><td><code>main</code></td><td><code>main</code></td><td>7</td><td>1</td><td>4</td></tr>
+<tr><td><code>format_price</code></td><td><code>pricing</code></td><td>27</td><td>1</td><td>3</td></tr></tbody>
+</table></div>
+
+<h2>Modules</h2>
+<div class="panel"><table>
+<thead><tr><th>Module</th><th>LOC</th><th>Functions</th><th>Classes</th>
+<th>Max complexity</th><th>Docstring coverage</th><th>Depends on</th></tr></thead>
+<tbody><tr><td><code>inventory</code></td><td>22</td><td>4</td><td>1</td><td>2</td><td>83.3%</td><td><code>orders</code></td></tr>
+<tr><td><code>main</code></td><td>9</td><td>1</td><td>0</td><td>1</td><td>100.0%</td><td><code>orders</code>, <code>pricing</code></td></tr>
+<tr><td><code>orders</code></td><td>21</td><td>2</td><td>0</td><td>2</td><td>100.0%</td><td><code>inventory</code>, <code>pricing</code></td></tr>
+<tr><td><code>pricing</code></td><td>22</td><td>2</td><td>0</td><td>9</td><td>100.0%</td><td>—</td></tr></tbody>
+</table></div>
+
+
+
+<footer>Generated by CodeGraph Analyzer — a dependency-free Python static analysis tool.</footer>
+</main>
+</body>
+</html>

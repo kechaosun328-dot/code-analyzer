@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codegraph-analyzer"
+version = "1.0.0"
+description = "Dependency-free static analysis for Python projects: dependency graphs, circular-import detection, complexity hotspots, and HTML/Markdown/JSON reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Santiago" }]
+keywords = ["static-analysis", "ast", "dependency-graph", "code-quality", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+    "License :: OSI Approved :: MIT License",
+]
+
+[project.scripts]
+codegraph = "codegraph.cli:main"
+
+[tool.setuptools]
+packages = ["codegraph"]
